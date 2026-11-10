@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mibank_background_light">#F6F5FB</color>
+    <color name="mibank_background_dark">#13111A</color>
+</resources>

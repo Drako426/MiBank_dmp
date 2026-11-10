@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">MiBank</string>
+
+    <!-- Pantallas -->
+    <string name="screen_login">Iniciar Sesión</string>
+    <string name="screen_register">Registro</string>
+    <string name="screen_home">Inicio</string>
+    <string name="screen_transfer">Transferir</string>
+    <string name="screen_history">Historial</string>
+    <string name="screen_profile">Perfil</string>
+</resources>
