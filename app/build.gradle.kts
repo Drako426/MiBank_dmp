@@ -4,14 +4,14 @@ plugins {
 }
 
 android {
-    namespace = "com.example.mibank_dmp"
+    namespace = "com.example.mibank"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.mibank_dmp"
-        minSdk = 24
+        applicationId = "com.example.mibank"
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

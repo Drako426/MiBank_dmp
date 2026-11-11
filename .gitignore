@@ -1,14 +1,56 @@
 *.iml
 .gradle/
+build/
+*/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration
 local.properties
+
+# Android Studio
 .idea/
-!.idea/codeStyles/
-.DS_Store
-/build/
-/app/build/
+*.iml
+*.ipr
+*.iws
+
+# Android Studio generated
 captures/
-.externalNativeBuild
-.cxx
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+*.kotlin_module
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Keystore files ()
+*.jks
+*.keystore
+
+# Build outputs
 *.apk
+*.ap_
 *.aab
-.kotlin/
+
+# Navigation safe args
+.navigation/
+
+# Firebase / Google Services
+# (opcional según proyecto)
+google-services.json
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Android profiling
+*.hprof
+
+

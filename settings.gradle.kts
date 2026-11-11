@@ -22,6 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MiBank_dmp"
+rootProject.name = "MiBank"
 include(":app")
- 

@@ -2,4 +2,6 @@
 <resources>
     <color name="mibank_background_light">#F6F5FB</color>
     <color name="mibank_background_dark">#13111A</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
 </resources>

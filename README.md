@@ -12,10 +12,10 @@ Billetera virtual para Android inspirada en Nequi, desarrollada en Kotlin con Je
    ```
    o ejecutar la app en un emulador/dispositivo físico con la configuración `app`.
 
-## Estructura del Proyecto (`/app/src/main/java/com/example/mibank_dmp/`)
+## Estructura del Proyecto (`/app/src/main/java/com/example/mibank/`)
 
 ```
-com.example.mibank_dmp/
+com.example.mibank/
 ├── MainActivity.kt               # Punto de entrada principal con enableEdgeToEdge y AppNavHost
 ├── presentation/                 # Capa de Presentación (UI con Jetpack Compose y ViewModels)
 │   ├── login/                    # Pantalla e interfaz de inicio de sesión
