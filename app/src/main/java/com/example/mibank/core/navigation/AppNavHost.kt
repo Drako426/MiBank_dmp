@@ -12,6 +12,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.mibank.presentation.history.HistoryView
+import com.example.mibank.presentation.history.TxDetailView
 import com.example.mibank.presentation.home.HomeView
 import com.example.mibank.presentation.login.LoginView
 import com.example.mibank.presentation.profile.ProfileView
@@ -22,7 +23,7 @@ import com.example.mibank.presentation.transfer.TransferView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.HOME // Permite probar la app directamente desde Home sin bloqueo
+    startDestination: String = Routes.HISTORY // Ajustado a HISTORY para probar tu módulo de Persona C
 ) {
     NavHost(
         navController = navController,
@@ -54,10 +55,18 @@ fun AppNavHost(
             PlaceholderScreen("Comprobante de Movimiento")
         }
         composable(Routes.HISTORY) {
-            HistoryView()
+            HistoryView(
+                onTransactionClick = { txId ->
+                    navController.navigate("history/$txId")
+                }
+            )
         }
-        composable(Routes.TX_DETAIL) {
-            PlaceholderScreen("Detalle de Movimiento")
+        composable(Routes.TX_DETAIL) { backStackEntry ->
+            val txId = backStackEntry.arguments?.getString("txId") ?: ""
+            TxDetailView(
+                txId = txId,
+                onBackClick = { navController.popBackStack() }
+            )
         }
         composable(Routes.PROFILE) {
             ProfileView()
