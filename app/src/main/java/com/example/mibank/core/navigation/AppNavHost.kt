@@ -1,6 +1,11 @@
 package com.example.mibank.core.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -17,18 +22,24 @@ import com.example.mibank.presentation.transfer.TransferView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.LOGIN
+    startDestination: String = Routes.HOME // Permite probar la app directamente desde Home sin bloqueo
 ) {
     NavHost(
         navController = navController,
         startDestination = startDestination,
         modifier = modifier
     ) {
+        composable(Routes.SPLASH) {
+            PlaceholderScreen("Pantalla de Splash")
+        }
         composable(Routes.LOGIN) {
             LoginView()
         }
         composable(Routes.REGISTER) {
             RegisterView()
+        }
+        composable(Routes.PIN) {
+            PlaceholderScreen("Pantalla de Ingreso de PIN")
         }
         composable(Routes.HOME) {
             HomeView()
@@ -36,11 +47,34 @@ fun AppNavHost(
         composable(Routes.TRANSFER) {
             TransferView()
         }
+        composable(Routes.TRANSFER_CONFIRM) {
+            PlaceholderScreen("Confirmación de Transferencia")
+        }
+        composable(Routes.RECEIPT) {
+            PlaceholderScreen("Comprobante de Movimiento")
+        }
         composable(Routes.HISTORY) {
             HistoryView()
+        }
+        composable(Routes.TX_DETAIL) {
+            PlaceholderScreen("Detalle de Movimiento")
         }
         composable(Routes.PROFILE) {
             ProfileView()
         }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(title: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground
+        )
     }
 }

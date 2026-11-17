@@ -1,5 +1,6 @@
 package com.example.mibank.core.data
 
+import com.example.mibank.core.model.Contact
 import com.example.mibank.core.model.Transaction
 import com.example.mibank.core.model.TxType
 import com.example.mibank.core.model.User
@@ -8,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 
-object FakeRepository : AuthRepository, AccountRepository {
+object FakeRepository : AuthRepository, AccountRepository, ContactRepository {
 
     private val defaultUser = User(
         id = "usr_001",
@@ -59,8 +60,14 @@ object FakeRepository : AuthRepository, AccountRepository {
         )
     )
 
+    private val _contacts = listOf(
+        Contact(name = "María Rodríguez", phone = "3001234567"),
+        Contact(name = "Carlos Pérez", phone = "3209876543"),
+        Contact(name = "Laura Martínez", phone = "3158889900")
+    )
+
     // AuthRepository
-    override fun login(phone: String, pin: String): Result<User> {
+    override suspend fun login(phone: String, pin: String): Result<User> {
         return if (phone == defaultUser.phone && pin == "1234") {
             _currentUser.value = defaultUser
             Result.success(defaultUser)
@@ -69,7 +76,7 @@ object FakeRepository : AuthRepository, AccountRepository {
         }
     }
 
-    override fun register(name: String, phone: String, pin: String): Result<User> {
+    override suspend fun register(name: String, phone: String, pin: String): Result<User> {
         val newUser = User(
             id = UUID.randomUUID().toString(),
             name = name,
@@ -90,7 +97,7 @@ object FakeRepository : AuthRepository, AccountRepository {
 
     override fun transactions(): StateFlow<List<Transaction>> = _transactions.asStateFlow()
 
-    override fun send(toPhone: String, amount: Long, pin: String, note: String?): Result<Transaction> {
+    override suspend fun send(toPhone: String, amount: Long, pin: String, note: String?): Result<Transaction> {
         if (pin != "1234") {
             return Result.failure(IllegalArgumentException("PIN incorrecto"))
         }
@@ -112,4 +119,7 @@ object FakeRepository : AuthRepository, AccountRepository {
         _transactions.value = listOf(newTx) + _transactions.value
         return Result.success(newTx)
     }
+
+    // ContactRepository
+    override fun frequentContacts(): List<Contact> = _contacts
 }
