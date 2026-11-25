@@ -11,6 +11,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.mibank.presentation.auth.PinView
+import com.example.mibank.presentation.auth.SplashView
 import com.example.mibank.presentation.history.HistoryView
 import com.example.mibank.presentation.home.HomeView
 import com.example.mibank.presentation.login.LoginView
@@ -22,7 +24,7 @@ import com.example.mibank.presentation.transfer.TransferView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.HOME // Permite probar la app directamente desde Home sin bloqueo
+    startDestination: String = Routes.HOME// Permite probar la app directamente desde Home sin bloqueo
 ) {
     NavHost(
         navController = navController,
@@ -30,16 +32,19 @@ fun AppNavHost(
         modifier = modifier
     ) {
         composable(Routes.SPLASH) {
-            PlaceholderScreen("Pantalla de Splash")
+            SplashView(navController = navController)
         }
         composable(Routes.LOGIN) {
-            LoginView()
+            LoginView(navController = navController)
         }
         composable(Routes.REGISTER) {
-            RegisterView()
+            RegisterView(navController = navController)
         }
-        composable(Routes.PIN) {
-            PlaceholderScreen("Pantalla de Ingreso de PIN")
+        composable(Routes.PIN) { backStackEntry ->
+            PinView(
+                phoneNumber = backStackEntry.arguments?.getString("phone") ?: "",
+                navController = navController
+            )
         }
         composable(Routes.HOME) {
             HomeView()
@@ -60,7 +65,7 @@ fun AppNavHost(
             PlaceholderScreen("Detalle de Movimiento")
         }
         composable(Routes.PROFILE) {
-            ProfileView()
+            ProfileView(navController = navController)
         }
     }
 }
