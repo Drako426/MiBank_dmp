@@ -19,7 +19,11 @@ import com.example.mibank.presentation.login.LoginView
 import com.example.mibank.presentation.profile.ProfileView
 import com.example.mibank.presentation.register.RegisterView
 import com.example.mibank.presentation.transfer.TransferView
-
+import com.example.mibank.presentation.transfer.TransferConfirmView
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.presentation.transfer.ReceiptView
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
@@ -47,16 +51,66 @@ fun AppNavHost(
             )
         }
         composable(Routes.HOME) {
-            HomeView()
+            HomeView(
+                onSendMoneyClick = {
+                    navController.navigate(Routes.TRANSFER)
+                }
+            )
         }
         composable(Routes.TRANSFER) {
-            TransferView()
+            TransferView(
+                onContinueClick = { phone, amount, note ->
+
+                    val route = Routes.TRANSFER_CONFIRM
+                        .replace("{phone}", android.net.Uri.encode(phone))
+                        .replace("{amount}", amount.toString())
+                        .replace("{note}", android.net.Uri.encode(note))
+
+                    navController.navigate(route)
+                }
+            )
         }
-        composable(Routes.TRANSFER_CONFIRM) {
-            PlaceholderScreen("Confirmación de Transferencia")
+        composable(Routes.TRANSFER_CONFIRM) { backStackEntry ->
+
+            val phone = backStackEntry.arguments?.getString("phone") ?: ""
+            val amount = backStackEntry.arguments?.getString("amount")?.toLongOrNull() ?: 0L
+            val note = backStackEntry.arguments?.getString("note") ?: ""
+            TransferConfirmView(
+                phone = phone,
+                amount = amount,
+                note = note,
+                onTransferSuccess = { transaction ->
+                    val route = Routes.RECEIPT.replace(
+                        "{txId}",
+                        transaction.id
+                    )
+                    navController.navigate(route)
+                }
+            )
         }
-        composable(Routes.RECEIPT) {
-            PlaceholderScreen("Comprobante de Movimiento")
+        composable(Routes.RECEIPT) { backStackEntry ->
+
+            val txId = backStackEntry.arguments?.getString("txId") ?: ""
+
+            val transactions by FakeRepository.transactions().collectAsState()
+
+            val transaction = transactions.find { it.id == txId }
+
+            if (transaction != null) {
+                ReceiptView(
+                    transaction = transaction,
+                    onHomeClick = {
+                        navController.navigate(Routes.HOME) {
+                            popUpTo(Routes.HOME) {
+                                inclusive = false
+                            }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            } else {
+                Text(text = "No se encontró el comprobante")
+            }
         }
         composable(Routes.HISTORY) {
             HistoryView()
