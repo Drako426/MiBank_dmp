@@ -43,4 +43,42 @@
     <string name="profile_change_theme">Cambiar tema (claro / oscuro)</string>
     <string name="profile_logout">Cerrar sesión</string>
     <string name="profile_version">MiBank v1.0</string>
+
+    <!-- Inicio -->
+    <string name="home_greeting">Hola, %1$s</string>
+    <string name="home_available_balance">Saldo disponible</string>
+    <string name="home_hide_balance">Ocultar saldo</string>
+    <string name="home_show_balance">Mostrar saldo</string>
+    <string name="home_send_money">Enviar dinero</string>
+    <string name="home_recent_transactions">Movimientos recientes</string>
+    <string name="home_empty_transactions">Todavía no tienes movimientos</string>
+
+    <!-- Transferencia -->
+    <string name="transfer_title">Enviar plata</string>
+    <string name="transfer_subtitle">¿A quién le envías?</string>
+    <string name="transfer_frequent_contacts">Contactos frecuentes</string>
+    <string name="transfer_phone_label">Número de teléfono</string>
+    <string name="transfer_amount_label">Valor a enviar (COP)</string>
+    <string name="transfer_note_label">Mensaje (opcional)</string>
+    <string name="transfer_continue">Continuar</string>
+
+    <!-- Confirmación -->
+    <string name="confirm_title">Revisa el envío</string>
+    <string name="confirm_recipient">Enviarás a</string>
+    <string name="confirm_amount">Valor a enviar</string>
+    <string name="confirm_fee">Costo de envío</string>
+    <string name="confirm_total">Total</string>
+    <string name="confirm_note">Mensaje</string>
+    <string name="confirm_pin">Confirma con tu PIN</string>
+    <string name="confirm_processing">Procesando transferencia...</string>
+    <string name="confirm_fee_value">$0</string>
+
+    <!-- Comprobante -->
+    <string name="receipt_success_title">¡Envío exitoso!</string>
+    <string name="receipt_success_message">El dinero fue enviado correctamente</string>
+    <string name="receipt_amount">Valor enviado</string>
+    <string name="receipt_recipient">Destinatario</string>
+    <string name="receipt_note">Mensaje</string>
+    <string name="receipt_number">Número de comprobante</string>
+    <string name="receipt_home_button">Volver al inicio</string>
 </resources>

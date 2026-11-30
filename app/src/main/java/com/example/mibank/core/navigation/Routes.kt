@@ -7,7 +7,7 @@ object Routes {
     const val PIN = "pin/{phone}"
     const val HOME = "home"
     const val TRANSFER = "transfer"
-    const val TRANSFER_CONFIRM = "transfer/confirm/{phone}/{amount}"
+    const val TRANSFER_CONFIRM = "transfer/confirm/{phone}/{amount}?note={note}"
     const val RECEIPT = "receipt/{txId}"
     const val HISTORY = "history"
     const val TX_DETAIL = "history/{txId}"

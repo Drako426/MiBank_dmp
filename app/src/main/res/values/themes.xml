@@ -2,5 +2,7 @@
 <resources>
     <style name="Theme.MiBank" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/mibank_background_light</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/mibank_logo</item>
     </style>
 </resources>
