@@ -40,9 +40,7 @@ Thumbs.db
 # Navigation safe args
 .navigation/
 
-# Firebase / Google Services
-# (opcional según proyecto)
-google-services.json
+# Firebase: google-services.json SÍ se sube (repo privado, lo necesita todo el equipo)
 
 # Temporary files
 *.tmp

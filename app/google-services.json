@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1083921857483",
+    "project_id": "mibank-107c8",
+    "storage_bucket": "mibank-107c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1083921857483:android:3b68ae121100f43a55544e",
+        "android_client_info": {
+          "package_name": "com.example.mibank"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxm2Nj0J0nZBwZ4zUu3cb9MNzqQ_l6N8s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
