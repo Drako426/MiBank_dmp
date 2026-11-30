@@ -32,6 +32,7 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MBButton
 import com.example.mibank.core.designsystem.MoneyText
 import com.example.mibank.ui.theme.MiBankTheme
+import androidx.compose.foundation.layout.statusBarsPadding
 @Composable
 fun HomeView(
     onSendMoneyClick: () -> Unit,
@@ -45,6 +46,7 @@ fun HomeView(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
+            .statusBarsPadding()
             .padding(20.dp)
     ) {
         Text(

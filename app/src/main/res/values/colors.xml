@@ -48,4 +48,6 @@
     <color name="success_dark">#6FD3A0</color>
     <color name="success_container_dark">#1D3329</color>
 
+    <color name="splash_background">#5B48C2</color>
+
 </resources>

@@ -30,6 +30,7 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MoneyText
 import com.example.mibank.core.designsystem.PinPad
 import com.example.mibank.core.model.Transaction
+import androidx.compose.foundation.layout.statusBarsPadding
 @Composable
 fun TransferConfirmView(
     phone: String,
@@ -44,6 +45,8 @@ fun TransferConfirmView(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally

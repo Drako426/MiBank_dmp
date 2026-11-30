@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mibank.R
 import com.example.mibank.ui.theme.MiBankTheme
+import androidx.compose.foundation.layout.statusBarsPadding
 @Composable
 fun TransferView(
     onContinueClick: (String, Long, String) -> Unit,
@@ -31,6 +32,7 @@ fun TransferView(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {

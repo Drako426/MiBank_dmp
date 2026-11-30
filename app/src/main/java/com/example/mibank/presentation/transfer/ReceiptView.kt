@@ -27,6 +27,7 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MoneyText
 import com.example.mibank.core.model.Transaction
 import com.example.mibank.ui.theme.MiBankTheme
+import androidx.compose.foundation.layout.statusBarsPadding
 @Composable
 fun ReceiptView(
     transaction: Transaction,
@@ -38,6 +39,7 @@ fun ReceiptView(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
+            .statusBarsPadding()
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
