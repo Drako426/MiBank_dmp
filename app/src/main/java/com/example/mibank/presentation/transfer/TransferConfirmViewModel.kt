@@ -5,13 +5,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mibank.core.data.AccountRepository
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.core.model.Transaction
 import kotlinx.coroutines.launch
 
 class TransferConfirmViewModel : ViewModel() {
 
-    private val accountRepository: AccountRepository = FakeRepository
+    private val accountRepository: AccountRepository = FirebaseAccountRepository
 
     private val pinLength = 4
 

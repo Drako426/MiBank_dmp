@@ -3,7 +3,8 @@ package com.example.mibank.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAccountRepository
+import com.example.mibank.core.data.firebase.FirebaseAuthRepository
 import com.example.mibank.core.model.Transaction
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,7 +27,7 @@ class HomeViewModel : ViewModel() {
 
     init {
         viewModelScope.launch {
-            FakeRepository.currentUser().collect { user ->
+            FirebaseAuthRepository.currentUser().collect { user ->
                 _uiState.value = _uiState.value.copy(
                     userName = user?.name ?: "",
                     phone = user?.phone ?: ""
@@ -35,7 +36,7 @@ class HomeViewModel : ViewModel() {
         }
 
         viewModelScope.launch {
-            FakeRepository.balance().collect { balance ->
+            FirebaseAccountRepository.balance().collect { balance ->
                 _uiState.value = _uiState.value.copy(
                     balance = balance
                 )
@@ -43,7 +44,7 @@ class HomeViewModel : ViewModel() {
         }
 
         viewModelScope.launch {
-            FakeRepository.transactions().collect { transactions ->
+            FirebaseAccountRepository.transactions().collect { transactions ->
                 _uiState.value = _uiState.value.copy(
                     transactions = transactions
                 )

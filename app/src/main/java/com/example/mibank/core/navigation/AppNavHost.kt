@@ -23,7 +23,7 @@ import com.example.mibank.presentation.transfer.TransferView
 import com.example.mibank.presentation.transfer.TransferConfirmView
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.presentation.transfer.ReceiptView
 @Composable
 fun AppNavHost(
@@ -93,7 +93,7 @@ fun AppNavHost(
 
             val txId = backStackEntry.arguments?.getString("txId") ?: ""
 
-            val transactions by FakeRepository.transactions().collectAsState()
+            val transactions by FirebaseAccountRepository.transactions().collectAsState()
 
             val transaction = transactions.find { it.id == txId }
 
@@ -110,7 +110,8 @@ fun AppNavHost(
                     }
                 )
             } else {
-                Text(text = "No se encontró el comprobante")
+                // Firestore tarda un instante en traer el movimiento recién creado
+                PlaceholderScreen("Cargando comprobante...")
             }
         }
         composable(Routes.HISTORY) {
