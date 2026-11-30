@@ -31,14 +31,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.core.designsystem.MBButton
 import com.example.mibank.core.model.TxType
 import com.example.mibank.core.util.formatDate
 import com.example.mibank.core.util.toCOP
 
 /**
- * Pantalla sencilla para ver el detalle de un movimiento seleccionado.
+ * Pantalla para ver el detalle de un movimiento seleccionado desde Firestore.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +46,7 @@ fun TxDetailView(
     txId: String,
     onBackClick: () -> Unit = {}
 ) {
-    val transactions by FakeRepository.transactions().collectAsState()
+    val transactions by FirebaseAccountRepository.transactions().collectAsState()
     val tx = transactions.find { it.id == txId } ?: transactions.firstOrNull()
 
     Scaffold(

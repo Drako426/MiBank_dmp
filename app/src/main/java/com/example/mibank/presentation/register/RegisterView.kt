@@ -86,7 +86,9 @@ fun RegisterView(
             text = stringResource(id = R.string.auth_register_button),
             onClick = {
                 viewModel.registerUser {
-                    navController.navigate(Routes.HOME)
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
             }
         )

@@ -2,34 +2,21 @@ package com.example.mibank.presentation.profile
 
 import androidx.lifecycle.ViewModel
 import com.example.mibank.core.data.AuthRepository
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAuthRepository
 import com.example.mibank.ui.theme.darkThemeState
 
 class ProfileViewModel : ViewModel() {
 
-    private val authRepository: AuthRepository = FakeRepository
-    private val currentUser = authRepository.currentUser().value
+    private val authRepository: AuthRepository = FirebaseAuthRepository
 
     val userFullName: String
-        get() {
-            if (currentUser != null) {
-                return currentUser.name
-            } else {
-                return ""
-            }
-        }
+        get() = authRepository.currentUser().value?.name ?: ""
 
     val userPhoneNumber: String
-        get() {
-            if (currentUser != null) {
-                return currentUser.phone
-            } else {
-                return ""
-            }
-        }
+        get() = authRepository.currentUser().value?.phone ?: ""
 
     val userInitial: String
-        get() = userFullName.take(1)
+        get() = userFullName.take(1).ifEmpty { "U" }
 
     fun changeTheme() {
         darkThemeState.value = !darkThemeState.value

@@ -74,7 +74,10 @@ fun PinView(
         PinPad(
             onDigitClick = { pressedDigit ->
                 viewModel.addPinDigit(pressedDigit, phoneNumber) {
-                    navController.navigate(Routes.HOME)
+                    // Al entrar, se borran splash/login/pin para que "atrás" no regrese ahí
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
             },
             onDeleteClick = { viewModel.deleteLastPinDigit() }

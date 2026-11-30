@@ -3,7 +3,7 @@ package com.example.mibank.presentation.history
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mibank.core.data.AccountRepository
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.core.model.Transaction
 import com.example.mibank.core.model.TxType
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,10 +31,10 @@ data class HistoryUiState(
 )
 
 /**
- * ViewModel básico y fácil de entender para gestionar el historial.
+ * ViewModel para gestionar el historial con Firebase.
  */
 class HistoryViewModel(
-    private val repository: AccountRepository = FakeRepository
+    private val repository: AccountRepository = FirebaseAccountRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HistoryUiState())

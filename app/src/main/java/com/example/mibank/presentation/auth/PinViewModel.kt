@@ -4,12 +4,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mibank.core.data.AuthRepository
-import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.core.data.firebase.FirebaseAuthRepository
 import kotlinx.coroutines.launch
 
 class PinViewModel : ViewModel() {
 
-    private val authRepository: AuthRepository = FakeRepository
+    private val authRepository: AuthRepository = FirebaseAuthRepository
     private val pinLength = 4
 
     private val enteredPinState = mutableStateOf("")

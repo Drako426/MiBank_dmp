@@ -121,5 +121,5 @@ object FakeRepository : AuthRepository, AccountRepository, ContactRepository {
     }
 
     // ContactRepository
-    override fun frequentContacts(): List<Contact> = _contacts
+    override suspend fun frequentContacts(): List<Contact> = _contacts
 }

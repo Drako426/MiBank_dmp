@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,9 +23,21 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MBButton
 import com.example.mibank.core.navigation.Routes
 import com.example.mibank.ui.theme.MiBankTheme
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun SplashView(navController: NavController) {
+    val auth = FirebaseAuth.getInstance()
+
+    // Si ya hay sesión activa, redirigir al Home automáticamente
+    LaunchedEffect(Unit) {
+        if (auth.currentUser != null) {
+            navController.navigate(Routes.HOME) {
+                popUpTo(Routes.SPLASH) { inclusive = true }
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()

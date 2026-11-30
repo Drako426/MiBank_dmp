@@ -97,7 +97,10 @@ fun ProfileView(
         Button(
             onClick = {
                 viewModel.logoutUser()
-                navController.navigate(Routes.LOGIN)
+                // Va al login y borra todo el historial de pantallas (no se puede volver con "atrás")
+                navController.navigate(Routes.LOGIN) {
+                    popUpTo(0) { inclusive = true }
+                }
             },
             shape = MaterialTheme.shapes.medium,
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error),

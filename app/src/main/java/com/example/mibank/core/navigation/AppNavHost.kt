@@ -25,7 +25,7 @@ import com.example.mibank.presentation.transfer.TransferView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.HOME
+    startDestination: String = Routes.SPLASH
 ) {
     NavHost(
         navController = navController,
