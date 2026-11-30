@@ -1,11 +1,46 @@
 <resources>
     <string name="app_name">MiBank</string>
 
-    <!-- Pantallas -->
     <string name="screen_login">Iniciar Sesión</string>
     <string name="screen_register">Registro</string>
     <string name="screen_home">Inicio</string>
     <string name="screen_transfer">Transferir</string>
     <string name="screen_history">Historial</string>
     <string name="screen_profile">Perfil</string>
+
+    <string name="auth_logo_initials">M</string>
+    <string name="auth_brand_first">Mi</string>
+    <string name="auth_brand_second">Bank</string>
+    <string name="auth_login_title">Tu plata, simple y segura</string>
+    <string name="auth_login_subtitle">Ingresa con el número de celular asociado a tu cuenta MiBank.</string>
+    <string name="auth_phone_label">Número de celular</string>
+    <string name="auth_phone_prefix">🇨🇴 +57</string>
+    <string name="auth_phone_placeholder">300 123 4567</string>
+    <string name="auth_phone_hint">Se formatea automáticamente (10 dígitos)</string>
+    <string name="auth_fill_example">Rellenar ejemplo</string>
+    <string name="auth_security_title">MiBank nunca te pedirá tu PIN</string>
+    <string name="auth_security_detail">ni claves por llamada, chat o correo.</string>
+    <string name="auth_continue_arrow">Continuar →</string>
+    <string name="auth_register_prompt">¿No tienes cuenta?</string>
+    <string name="auth_register_link">Regístrate gratis</string>
+    <string name="auth_start">Comenzar</string>
+    <string name="auth_error_phone">Ingresa un celular válido, de 10 dígitos </string>
+
+    <string name="auth_pin_title">Ingresa tu PIN</string>
+    <string name="auth_pin_phone">Cel. %1$s</string>
+    <string name="auth_back">Volver</string>
+    <string name="auth_error_login">Teléfono o PIN incorrectos</string>
+
+    <string name="auth_name_label">Nombre completo</string>
+    <string name="auth_pin_label">PIN de 4 dígitos</string>
+    <string name="auth_register_button">Registrarme</string>
+    <string name="auth_have_account">Ya tengo cuenta</string>
+    <string name="auth_error_name">Ingresa tu nombre</string>
+    <string name="auth_error_pin">El PIN debe tener 4 dígitos</string>
+    <string name="auth_error_register">No se pudo completar el registro</string>
+
+    <string name="profile_preferences">PREFERENCIAS</string>
+    <string name="profile_change_theme">Cambiar tema (claro / oscuro)</string>
+    <string name="profile_logout">Cerrar sesión</string>
+    <string name="profile_version">MiBank v1.0</string>
 </resources>

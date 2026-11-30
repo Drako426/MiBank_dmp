@@ -1,7 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mibank_background_light">#F6F5FB</color>
-    <color name="mibank_background_dark">#13111A</color>
+
+    <color name="mibank_background_light">#F7F9FC</color>
+    <color name="mibank_background_dark">#0E1F2F</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="primary_light">#27425D</color>
+    <color name="on_primary_light">#FFFFFF</color>
+    <color name="primary_container_light">#E2CAD8</color>
+    <color name="on_primary_container_light">#0E1B48</color>
+    <color name="secondary_light">#007A56</color>
+    <color name="on_secondary_light">#FFFFFF</color>
+    <color name="secondary_container_light">#E6EEF5</color>
+    <color name="on_secondary_container_light">#0E1F2F</color>
+    <color name="background_light">#F7F9FC</color>
+    <color name="on_background_light">#0E1F2F</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="on_surface_light">#0E1F2F</color>
+    <color name="on_surface_variant_light">#27425D</color>
+    <color name="outline_light">#87A7D0</color>
+    <color name="outline_variant_light">#E2CAD8</color>
+    <color name="error_light">#B3261E</color>
+    <color name="success_light">#1E7A4F</color>
+    <color name="success_container_light">#E3F3EA</color>
+
+    <color name="primary_dark">#87A7D0</color>
+    <color name="on_primary_dark">#0E1F2F</color>
+    <color name="primary_container_dark">#27425D</color>
+    <color name="on_primary_container_dark">#E2CAD8</color>
+    <color name="secondary_dark">#4FE3B5</color>
+    <color name="on_secondary_dark">#0E1F2F</color>
+    <color name="secondary_container_dark">#27425D</color>
+    <color name="on_secondary_container_dark">#E2CAD8</color>
+    <color name="background_dark">#0E1F2F</color>
+    <color name="on_background_dark">#E2CAD8</color>
+    <color name="surface_dark">#0E1B48</color>
+    <color name="on_surface_dark">#E2CAD8</color>
+    <color name="on_surface_variant_dark">#C18DB4</color>
+    <color name="outline_dark">#27425D</color>
+    <color name="outline_variant_dark">#27425D</color>
+    <color name="error_dark">#F2A7A0</color>
+    <color name="success_dark">#6FD3A0</color>
+    <color name="success_container_dark">#1D3329</color>
 </resources>

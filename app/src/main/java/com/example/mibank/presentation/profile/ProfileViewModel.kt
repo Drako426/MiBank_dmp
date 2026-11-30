@@ -1,16 +1,41 @@
 package com.example.mibank.presentation.profile
 
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-
-data class ProfileUiState(
-    val userName: String = "",
-    val phone: String = ""
-)
+import com.example.mibank.core.data.AuthRepository
+import com.example.mibank.core.data.FakeRepository
+import com.example.mibank.ui.theme.darkThemeState
 
 class ProfileViewModel : ViewModel() {
-    private val _uiState = MutableStateFlow(ProfileUiState())
-    val uiState: StateFlow<ProfileUiState> = _uiState.asStateFlow()
+
+    private val authRepository: AuthRepository = FakeRepository
+    private val currentUser = authRepository.currentUser().value
+
+    val userFullName: String
+        get() {
+            if (currentUser != null) {
+                return currentUser.name
+            } else {
+                return ""
+            }
+        }
+
+    val userPhoneNumber: String
+        get() {
+            if (currentUser != null) {
+                return currentUser.phone
+            } else {
+                return ""
+            }
+        }
+
+    val userInitial: String
+        get() = userFullName.take(1)
+
+    fun changeTheme() {
+        darkThemeState.value = !darkThemeState.value
+    }
+
+    fun logoutUser() {
+        authRepository.logout()
+    }
 }
