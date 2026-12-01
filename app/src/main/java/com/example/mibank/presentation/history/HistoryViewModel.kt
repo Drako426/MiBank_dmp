@@ -11,16 +11,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/**
- * Filtros disponibles en la pantalla de Movimientos.
- */
+
 enum class TxFilter {
     ALL, SENT, RECEIVED
 }
 
-/**
- * Estado UI de la pantalla de Movimientos.
- */
+
 data class HistoryUiState(
     val selectedFilter: TxFilter = TxFilter.ALL,
     val allTransactions: List<Transaction> = emptyList(),
@@ -29,9 +25,7 @@ data class HistoryUiState(
     val totalReceived: Long = 0L
 )
 
-/**
- * ViewModel para gestionar el historial con Firebase.
- */
+
 class HistoryViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(HistoryUiState())

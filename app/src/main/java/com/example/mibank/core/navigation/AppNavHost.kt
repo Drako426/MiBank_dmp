@@ -35,7 +35,7 @@ fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
     // La app arranca en Splash: si ya hay sesión va a Home, si no muestra "Comenzar"
-    startDestination: String = Routes.SPLASH
+    startDestination: String = Routes.LOGIN
 ) {
     // Escuchar la entrada actual del BackStack para saber la ruta activa
     val navBackStackEntry by navController.currentBackStackEntryAsState()

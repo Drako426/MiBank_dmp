@@ -8,9 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.VisualTransformation
 
-/**
- * Campo de texto principal reutilizable para la aplicación MiBank.
- */
+
 @Composable
 fun MBTextField(
     value: String,

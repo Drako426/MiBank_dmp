@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.example.mibank.core.navigation.Routes
 
-// Modelo simple para las opciones de la barra de navegación inferior
+
 private data class BottomNavItem(
     val route: String,
     val label: String,
@@ -21,7 +21,7 @@ private data class BottomNavItem(
 )
 
 /**
- * Barra de navegación inferior (estilo Nequi) con opciones: Inicio, Movimientos y Perfil.
+  Barra de navegación inferior con opciones
  */
 @Composable
 fun MBBottomBar(

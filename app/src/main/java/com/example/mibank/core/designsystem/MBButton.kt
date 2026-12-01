@@ -9,9 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/**
- * Botón principal reutilizable para la aplicación MiBank.
- */
+
 @Composable
 fun MBButton(
     text: String,

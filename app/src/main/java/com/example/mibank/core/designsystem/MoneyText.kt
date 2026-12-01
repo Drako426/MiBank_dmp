@@ -8,9 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import com.example.mibank.core.util.toCOP
 
-/**
- * Componente sencillo para mostrar saldos o montos formateados en COP.
- */
+
 @Composable
 fun MoneyText(
     amount: Long,

@@ -14,9 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/**
- * Teclado numérico sencillo reutilizable para la digitación de PIN de 4 dígitos.
- */
+
 @Composable
 fun PinPad(
     onDigitClick: (String) -> Unit,

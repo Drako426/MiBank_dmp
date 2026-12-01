@@ -19,7 +19,7 @@ fun Long.toCOP(): String {
 }
 
 /**
- * Valida si un número telefónico en Colombia es válido (10 dígitos arrancando por 3).
+ * Valida si un número telefónico es válido
  */
 fun validarCelular(phone: String): Boolean {
     return phone.length == 10 && phone.startsWith("3") && phone.all { it.isDigit() }

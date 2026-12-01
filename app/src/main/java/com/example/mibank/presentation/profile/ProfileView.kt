@@ -47,7 +47,7 @@ fun ProfileView(
     navController: NavController,
     viewModel: ProfileViewModel = viewModel()
 ) {
-    // collectAsState: si el nombre llega un instante después, la pantalla se redibuja sola
+    // si el nombre llega un instante después, la pantalla se redibuja sola
     val user by viewModel.currentUser.collectAsState()
     val userFullName = user?.name ?: ""
     val userPhoneNumber = user?.phone ?: ""

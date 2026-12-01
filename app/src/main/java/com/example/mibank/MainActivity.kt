@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Recuperar el tema (claro u oscuro) que el usuario dejó la última vez
+
         val prefs = getSharedPreferences("mibank_prefs", MODE_PRIVATE)
         darkThemeState.value = prefs.getBoolean("dark_theme", false)
 
