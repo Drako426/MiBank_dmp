@@ -1,5 +1,7 @@
 package com.example.mibank.presentation.history
 
+import com.example.mibank.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,10 +21,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -66,7 +66,7 @@ fun HistoryView(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Movimientos",
+                        text = stringResource(R.string.history_title),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -108,7 +108,7 @@ fun HistoryView(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No hay movimientos para este filtro",
+                        text = stringResource(R.string.history_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -147,7 +147,7 @@ private fun SummaryCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text(text = "Gastaste", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(text = stringResource(R.string.history_spent), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = totalSpent.toCOP(),
                         style = MaterialTheme.typography.titleLarge,
@@ -155,7 +155,7 @@ private fun SummaryCard(
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "Recibiste", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(text = stringResource(R.string.history_received), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = totalReceived.toCOP(),
                         style = MaterialTheme.typography.titleLarge,
@@ -174,9 +174,9 @@ private fun FilterChipsRow(
     onFilterSelected: (TxFilter) -> Unit
 ) {
     val filters = listOf(
-        TxFilter.ALL to "Todos",
-        TxFilter.SENT to "Enviados",
-        TxFilter.RECEIVED to "Recibidos"
+        TxFilter.ALL to stringResource(R.string.history_filter_all),
+        TxFilter.SENT to stringResource(R.string.history_filter_sent),
+        TxFilter.RECEIVED to stringResource(R.string.history_filter_received)
     )
 
     LazyRow(
@@ -231,8 +231,6 @@ private fun TransactionItemRow(
                     imageVector = when (transaction.type) {
                         TxType.RECEIVED -> Icons.Default.KeyboardArrowDown
                         TxType.SENT -> Icons.Default.KeyboardArrowUp
-                        TxType.PAYMENT -> Icons.Default.ShoppingCart
-                        TxType.POCKET -> Icons.Default.Call
                     },
                     contentDescription = null,
                     tint = iconTintColor,
@@ -250,7 +248,10 @@ private fun TransactionItemRow(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "${if (isReceived) "Recibido" else "Enviado"} · ${formatDate(transaction.dateMillis)}",
+                    text = stringResource(
+                        if (isReceived) R.string.history_item_received else R.string.history_item_sent,
+                        formatDate(transaction.dateMillis)
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

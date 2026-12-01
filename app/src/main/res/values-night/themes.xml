@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Tema del sistema cuando el celular está en modo oscuro.
+         Debe repetir la splash (fondo morado + logo); si no, Android muestra la splash por defecto. -->
     <style name="Theme.MiBank" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/mibank_background_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/mibank_logo</item>
     </style>
 </resources>

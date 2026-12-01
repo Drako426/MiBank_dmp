@@ -14,8 +14,6 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val balance: Long = 0L,
     val userName: String = "",
-    val isLoading: Boolean = false,
-    val phone: String = "",
     val transactions: List<Transaction> = emptyList(),
     val isBalanceVisible: Boolean = true
 )
@@ -29,8 +27,7 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch {
             FirebaseAuthRepository.currentUser().collect { user ->
                 _uiState.value = _uiState.value.copy(
-                    userName = user?.name ?: "",
-                    phone = user?.phone ?: ""
+                    userName = user?.name ?: ""
                 )
             }
         }

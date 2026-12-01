@@ -2,9 +2,7 @@ package com.example.mibank.core.model
 
 enum class TxType {
     SENT,
-    RECEIVED,
-    PAYMENT,
-    POCKET
+    RECEIVED
 }
 
 data class Transaction(

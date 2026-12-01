@@ -44,7 +44,7 @@ class HistoryViewModel : ViewModel() {
     private fun loadTransactions() {
         viewModelScope.launch {
             FirebaseAccountRepository.transactions().collect { list ->
-                val spent = list.filter { it.type == TxType.SENT || it.type == TxType.PAYMENT }.sumOf { it.amount }
+                val spent = list.filter { it.type == TxType.SENT }.sumOf { it.amount }
                 val received = list.filter { it.type == TxType.RECEIVED }.sumOf { it.amount }
 
                 _uiState.update { currentState ->

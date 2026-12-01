@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,9 +47,11 @@ fun ProfileView(
     navController: NavController,
     viewModel: ProfileViewModel = viewModel()
 ) {
-    val userFullName = viewModel.userFullName
-    val userPhoneNumber = viewModel.userPhoneNumber
-    val userInitial = viewModel.userInitial
+    // collectAsState: si el nombre llega un instante después, la pantalla se redibuja sola
+    val user by viewModel.currentUser.collectAsState()
+    val userFullName = user?.name ?: ""
+    val userPhoneNumber = user?.phone ?: ""
+    val userInitial = userFullName.take(1).ifEmpty { "U" }
 
     // Estado para controlar la visibilidad del diálogo de confirmación de cierre de sesión
     var showLogoutDialog by remember { mutableStateOf(false) }
@@ -145,10 +148,10 @@ fun ProfileView(
         AlertDialog(
             onDismissRequest = { showLogoutDialog = false },
             title = {
-                Text(text = "¿Cerrar sesión?")
+                Text(text = stringResource(R.string.logout_dialog_title))
             },
             text = {
-                Text(text = "Tendrás que ingresar tu número y PIN de nuevo.")
+                Text(text = stringResource(R.string.logout_dialog_text))
             },
             confirmButton = {
                 TextButton(
@@ -161,7 +164,7 @@ fun ProfileView(
                     }
                 ) {
                     Text(
-                        text = "Cerrar sesión",
+                        text = stringResource(R.string.profile_logout),
                         color = MaterialTheme.colorScheme.error
                     )
                 }
@@ -170,7 +173,7 @@ fun ProfileView(
                 TextButton(
                     onClick = { showLogoutDialog = false }
                 ) {
-                    Text(text = "Cancelar")
+                    Text(text = stringResource(R.string.logout_dialog_cancel))
                 }
             }
         )

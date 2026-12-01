@@ -6,8 +6,6 @@ import com.example.mibank.core.util.validarCelular
 
 class LoginViewModel : ViewModel() {
 
-    private val exampleNumber = "3104567821"
-
     private val phoneNumberState = mutableStateOf("")
     private val hasPhoneErrorState = mutableStateOf(false)
 
@@ -26,10 +24,6 @@ class LoginViewModel : ViewModel() {
 
     val hasPhoneError: Boolean
         get() = hasPhoneErrorState.value
-
-    fun fillExampleNumber() {
-        phoneNumber = exampleNumber
-    }
 
     fun validatePhoneNumber(): Boolean {
         if (validarCelular(phoneNumber)) {

@@ -1,5 +1,6 @@
 package com.example.mibank
 
+import androidx.compose.runtime.LaunchedEffect
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,7 +17,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // Recuperar el tema (claro u oscuro) que el usuario dejó la última vez
+        val prefs = getSharedPreferences("mibank_prefs", MODE_PRIVATE)
+        darkThemeState.value = prefs.getBoolean("dark_theme", false)
+
         setContent {
+            // Cada vez que cambia el tema desde Perfil, se guarda para la próxima vez
+            LaunchedEffect(darkThemeState.value) {
+                prefs.edit().putBoolean("dark_theme", darkThemeState.value).apply()
+            }
+
             MiBankTheme(darkTheme = darkThemeState.value) {
                 Box(
                     modifier = Modifier

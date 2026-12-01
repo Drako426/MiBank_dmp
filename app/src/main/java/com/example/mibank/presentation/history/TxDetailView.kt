@@ -1,5 +1,7 @@
 package com.example.mibank.presentation.history
 
+import com.example.mibank.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,17 +49,17 @@ fun TxDetailView(
     onBackClick: () -> Unit = {}
 ) {
     val transactions by FirebaseAccountRepository.transactions().collectAsState()
-    val tx = transactions.find { it.id == txId } ?: transactions.firstOrNull()
+    val tx = transactions.find { it.id == txId }   // si no existe, se muestra el aviso de "no encontrado"
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Detalle de Movimiento", style = MaterialTheme.typography.titleMedium) },
+                title = { Text(stringResource(R.string.detail_title), style = MaterialTheme.typography.titleMedium) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
+                            contentDescription = stringResource(R.string.auth_back)
                         )
                     }
                 }
@@ -71,7 +73,7 @@ fun TxDetailView(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Movimiento no encontrado")
+                Text(stringResource(R.string.detail_not_found))
             }
         } else {
             Column(
@@ -98,7 +100,7 @@ fun TxDetailView(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = if (tx.type == TxType.RECEIVED) "¡Ingreso recibido!" else "¡Envío realizado!",
+                    text = stringResource(if (tx.type == TxType.RECEIVED) R.string.detail_received else R.string.detail_sent),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -120,20 +122,20 @@ fun TxDetailView(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        DetailRow(label = "Persona / Entidad", value = tx.counterpartName)
-                        DetailRow(label = "Teléfono", value = tx.counterpartPhone)
-                        DetailRow(label = "Fecha", value = formatDate(tx.dateMillis))
+                        DetailRow(label = stringResource(R.string.detail_person), value = tx.counterpartName)
+                        DetailRow(label = stringResource(R.string.detail_phone), value = tx.counterpartPhone)
+                        DetailRow(label = stringResource(R.string.detail_date), value = formatDate(tx.dateMillis))
                         if (!tx.note.isNullOrEmpty()) {
-                            DetailRow(label = "Mensaje", value = tx.note)
+                            DetailRow(label = stringResource(R.string.detail_note), value = tx.note)
                         }
-                        DetailRow(label = "Referencia", value = tx.id)
+                        DetailRow(label = stringResource(R.string.detail_reference), value = tx.id)
                     }
                 }
 
                 Spacer(modifier = Modifier.weight(1f))
 
                 MBButton(
-                    text = "Volver",
+                    text = stringResource(R.string.auth_back),
                     onClick = onBackClick
                 )
             }

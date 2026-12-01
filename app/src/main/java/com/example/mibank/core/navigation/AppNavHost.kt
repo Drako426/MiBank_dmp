@@ -34,7 +34,8 @@ import com.example.mibank.presentation.transfer.TransferView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.LOGIN
+    // La app arranca en Splash: si ya hay sesión va a Home, si no muestra "Comenzar"
+    startDestination: String = Routes.SPLASH
 ) {
     // Escuchar la entrada actual del BackStack para saber la ruta activa
     val navBackStackEntry by navController.currentBackStackEntryAsState()

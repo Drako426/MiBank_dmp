@@ -17,7 +17,6 @@
     <string name="auth_phone_prefix">🇨🇴 +57</string>
     <string name="auth_phone_placeholder">300 123 4567</string>
     <string name="auth_phone_hint">Se formatea automáticamente (10 dígitos)</string>
-    <string name="auth_fill_example">Rellenar ejemplo</string>
     <string name="auth_security_title">MiBank nunca te pedirá tu PIN</string>
     <string name="auth_security_detail">ni claves por llamada, chat o correo.</string>
     <string name="auth_continue_arrow">Continuar →</string>
@@ -81,4 +80,31 @@
     <string name="receipt_note">Mensaje</string>
     <string name="receipt_number">Número de comprobante</string>
     <string name="receipt_home_button">Volver al inicio</string>
+
+    <!-- Movimientos -->
+    <string name="history_title">Movimientos</string>
+    <string name="history_spent">Gastaste</string>
+    <string name="history_received">Recibiste</string>
+    <string name="history_filter_all">Todos</string>
+    <string name="history_filter_sent">Enviados</string>
+    <string name="history_filter_received">Recibidos</string>
+    <string name="history_empty">No hay movimientos para este filtro</string>
+    <string name="history_item_sent">Enviado · %1$s</string>
+    <string name="history_item_received">Recibido · %1$s</string>
+
+    <!-- Detalle de movimiento -->
+    <string name="detail_title">Detalle de Movimiento</string>
+    <string name="detail_not_found">Movimiento no encontrado</string>
+    <string name="detail_received">¡Ingreso recibido!</string>
+    <string name="detail_sent">¡Envío realizado!</string>
+    <string name="detail_person">Persona / Entidad</string>
+    <string name="detail_phone">Teléfono</string>
+    <string name="detail_date">Fecha</string>
+    <string name="detail_note">Mensaje</string>
+    <string name="detail_reference">Referencia</string>
+
+    <!-- Diálogo cerrar sesión -->
+    <string name="logout_dialog_title">¿Cerrar sesión?</string>
+    <string name="logout_dialog_text">Tendrás que ingresar tu número y PIN de nuevo.</string>
+    <string name="logout_dialog_cancel">Cancelar</string>
 </resources>
