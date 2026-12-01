@@ -39,7 +39,7 @@ class TransferViewModel : ViewModel() {
     }
 
     fun changeAmount(amount: String) {
-        val cleanAmount = amount.filter { it.isDigit() }
+        val cleanAmount = amount.filter { it.isDigit() }.take(10)
         _uiState.update { it.copy(amount = cleanAmount) }
     }
 
