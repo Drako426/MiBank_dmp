@@ -2,7 +2,6 @@ package com.example.mibank.presentation.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mibank.core.data.AccountRepository
 import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.core.model.Transaction
 import com.example.mibank.core.model.TxType
@@ -33,9 +32,7 @@ data class HistoryUiState(
 /**
  * ViewModel para gestionar el historial con Firebase.
  */
-class HistoryViewModel(
-    private val repository: AccountRepository = FirebaseAccountRepository
-) : ViewModel() {
+class HistoryViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(HistoryUiState())
     val uiState: StateFlow<HistoryUiState> = _uiState.asStateFlow()
@@ -46,7 +43,7 @@ class HistoryViewModel(
 
     private fun loadTransactions() {
         viewModelScope.launch {
-            repository.transactions().collect { list ->
+            FirebaseAccountRepository.transactions().collect { list ->
                 val spent = list.filter { it.type == TxType.SENT || it.type == TxType.PAYMENT }.sumOf { it.amount }
                 val received = list.filter { it.type == TxType.RECEIVED }.sumOf { it.amount }
 

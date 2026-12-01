@@ -2,7 +2,6 @@ package com.example.mibank.presentation.transfer
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mibank.core.data.ContactRepository
 import com.example.mibank.core.data.firebase.FirebaseContactRepository
 import com.example.mibank.core.model.Contact
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,16 +17,14 @@ data class TransferUiState(
     val note: String = ""
 )
 
-class TransferViewModel(
-    private val contactRepository: ContactRepository = FirebaseContactRepository
-) : ViewModel() {
+class TransferViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(TransferUiState())
     val uiState: StateFlow<TransferUiState> = _uiState.asStateFlow()
 
     init {
         viewModelScope.launch {
-            val loadedContacts = contactRepository.frequentContacts()
+            val loadedContacts = FirebaseContactRepository.frequentContacts()
             _uiState.update { it.copy(contacts = loadedContacts) }
         }
     }

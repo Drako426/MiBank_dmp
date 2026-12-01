@@ -1,17 +1,13 @@
-
 package com.example.mibank.presentation.transfer
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mibank.core.data.AccountRepository
 import com.example.mibank.core.data.firebase.FirebaseAccountRepository
 import com.example.mibank.core.model.Transaction
 import kotlinx.coroutines.launch
 
 class TransferConfirmViewModel : ViewModel() {
-
-    private val accountRepository: AccountRepository = FirebaseAccountRepository
 
     private val pinLength = 4
 
@@ -50,7 +46,7 @@ class TransferConfirmViewModel : ViewModel() {
             viewModelScope.launch {
                 isLoadingState.value = true
 
-                val result = accountRepository.send(
+                val result = FirebaseAccountRepository.send(
                     toPhone = phone,
                     amount = amount,
                     pin = enteredPin,

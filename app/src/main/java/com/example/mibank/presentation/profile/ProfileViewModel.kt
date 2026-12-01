@@ -1,19 +1,16 @@
 package com.example.mibank.presentation.profile
 
 import androidx.lifecycle.ViewModel
-import com.example.mibank.core.data.AuthRepository
 import com.example.mibank.core.data.firebase.FirebaseAuthRepository
 import com.example.mibank.ui.theme.darkThemeState
 
 class ProfileViewModel : ViewModel() {
 
-    private val authRepository: AuthRepository = FirebaseAuthRepository
-
     val userFullName: String
-        get() = authRepository.currentUser().value?.name ?: ""
+        get() = FirebaseAuthRepository.currentUser().value?.name ?: ""
 
     val userPhoneNumber: String
-        get() = authRepository.currentUser().value?.phone ?: ""
+        get() = FirebaseAuthRepository.currentUser().value?.phone ?: ""
 
     val userInitial: String
         get() = userFullName.take(1).ifEmpty { "U" }
@@ -23,6 +20,6 @@ class ProfileViewModel : ViewModel() {
     }
 
     fun logoutUser() {
-        authRepository.logout()
+        FirebaseAuthRepository.logout()
     }
 }
