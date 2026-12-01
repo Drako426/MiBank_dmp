@@ -29,7 +29,7 @@ import com.example.mibank.presentation.transfer.ReceiptView
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Routes.SPLASH
+    startDestination: String = Routes.LOGIN
 ) {
     NavHost(
         navController = navController,
