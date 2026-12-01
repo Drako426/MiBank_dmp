@@ -13,11 +13,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -31,6 +40,7 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MBButton
 import com.example.mibank.core.navigation.Routes
 import com.example.mibank.ui.theme.MiBankTheme
+
 @Composable
 fun ProfileView(
     navController: NavController,
@@ -39,6 +49,9 @@ fun ProfileView(
     val userFullName = viewModel.userFullName
     val userPhoneNumber = viewModel.userPhoneNumber
     val userInitial = viewModel.userInitial
+
+    // Estado para controlar la visibilidad del diálogo de confirmación de cierre de sesión
+    var showLogoutDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -96,11 +109,7 @@ fun ProfileView(
         Spacer(Modifier.weight(1f))
         Button(
             onClick = {
-                viewModel.logoutUser()
-                // Va al login y borra todo el historial de pantallas (no se puede volver con "atrás")
-                navController.navigate(Routes.LOGIN) {
-                    popUpTo(0) { inclusive = true }
-                }
+                showLogoutDialog = true
             },
             shape = MaterialTheme.shapes.medium,
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error),
@@ -108,10 +117,19 @@ fun ProfileView(
                 .fillMaxWidth()
                 .height(50.dp)
         ) {
-            Text(
-                text = stringResource(id = R.string.profile_logout),
-                style = MaterialTheme.typography.labelLarge
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.Logout,
+                    contentDescription = null
+                )
+                Text(
+                    text = stringResource(id = R.string.profile_logout),
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
         }
         Text(
             text = stringResource(id = R.string.profile_version),
@@ -121,7 +139,44 @@ fun ProfileView(
             modifier = Modifier.fillMaxWidth()
         )
     }
+
+    // Diálogo de confirmación para cerrar sesión
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = {
+                Text(text = "¿Cerrar sesión?")
+            },
+            text = {
+                Text(text = "Tendrás que ingresar tu número y PIN de nuevo.")
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showLogoutDialog = false
+                        viewModel.logoutUser()
+                        navController.navigate(Routes.LOGIN) {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                ) {
+                    Text(
+                        text = "Cerrar sesión",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showLogoutDialog = false }
+                ) {
+                    Text(text = "Cancelar")
+                }
+            }
+        )
+    }
 }
+
 @Preview(showBackground = true)
 @Composable
 fun ProfileViewPreview() {

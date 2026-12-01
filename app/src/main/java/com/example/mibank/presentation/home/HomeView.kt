@@ -1,7 +1,7 @@
-
 package com.example.mibank.presentation.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -23,7 +24,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -32,11 +32,12 @@ import com.example.mibank.R
 import com.example.mibank.core.designsystem.MBButton
 import com.example.mibank.core.designsystem.MoneyText
 import com.example.mibank.ui.theme.MiBankTheme
-import androidx.compose.foundation.layout.statusBarsPadding
+
 @Composable
 fun HomeView(
     onSendMoneyClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTransactionClick: (String) -> Unit = {}
 ) {
     val viewModel: HomeViewModel = viewModel()
     val uiState by viewModel.uiState.collectAsState()
@@ -68,7 +69,7 @@ fun HomeView(
             ) {
                 Text(
                     text = stringResource(R.string.home_available_balance),
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     style = MaterialTheme.typography.bodyLarge
                 )
 
@@ -78,12 +79,12 @@ fun HomeView(
                     MoneyText(
                         amount = uiState.balance,
                         style = MaterialTheme.typography.displayLarge,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onPrimary
                     )
                 } else {
                     Text(
                         text = "••••••••",
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         style = MaterialTheme.typography.displayLarge
                     )
                 }
@@ -101,7 +102,7 @@ fun HomeView(
                         } else {
                             stringResource(R.string.home_show_balance)
                         },
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onPrimary
                     )
                 }
             }
@@ -133,7 +134,8 @@ fun HomeView(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 10.dp),
+                        .padding(bottom = 10.dp)
+                        .clickable { onTransactionClick(transaction.id) },
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surface
@@ -180,7 +182,8 @@ fun HomeView(
 fun HomeViewPreview() {
     MiBankTheme {
         HomeView(
-            onSendMoneyClick = {}
+            onSendMoneyClick = {},
+            onTransactionClick = {}
         )
     }
 }

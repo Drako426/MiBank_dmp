@@ -28,7 +28,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import com.example.mibank.ui.theme.MiBankTheme
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.mibank.core.data.firebase.FirebaseAccountRepository
@@ -84,13 +84,13 @@ fun TxDetailView(
                 Box(
                     modifier = Modifier
                         .size(64.dp)
-                        .background(Color(0xFFE8F5E9), CircleShape),
+                        .background(MiBankTheme.extraColors.successContainer, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
                         contentDescription = null,
-                        tint = Color(0xFF1E7A4F),
+                        tint = MiBankTheme.extraColors.success,
                         modifier = Modifier.size(36.dp)
                     )
                 }
@@ -109,7 +109,7 @@ fun TxDetailView(
                     text = tx.amount.toCOP(),
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold,
-                    color = if (tx.type == TxType.RECEIVED) Color(0xFF1E7A4F) else MaterialTheme.colorScheme.onBackground
+                    color = if (tx.type == TxType.RECEIVED) MiBankTheme.extraColors.success else MaterialTheme.colorScheme.onBackground
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -117,7 +117,7 @@ fun TxDetailView(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium,
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         DetailRow(label = "Persona / Entidad", value = tx.counterpartName)
@@ -152,7 +152,7 @@ private fun DetailRow(label: String, value: String) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = Color.Gray,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f)
         )
         Text(

@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
  * Filtros disponibles en la pantalla de Movimientos.
  */
 enum class TxFilter {
-    ALL, SENT, RECEIVED, PAYMENT
+    ALL, SENT, RECEIVED
 }
 
 /**
@@ -76,7 +76,6 @@ class HistoryViewModel(
             TxFilter.ALL -> list
             TxFilter.SENT -> list.filter { it.type == TxType.SENT }
             TxFilter.RECEIVED -> list.filter { it.type == TxType.RECEIVED }
-            TxFilter.PAYMENT -> list.filter { it.type == TxType.PAYMENT || it.type == TxType.POCKET }
         }
     }
 }

@@ -28,21 +28,21 @@
     <color name="success_light">#1E7A4F</color>
     <color name="success_container_light">#E5F4EC</color>
 
-    <!-- Tema oscuro: se conserva -->
+    <!-- Tema oscuro: textos neutros (no rosados) y más contraste -->
     <color name="primary_dark">#87A7D0</color>
     <color name="on_primary_dark">#0E1F2F</color>
     <color name="primary_container_dark">#27425D</color>
-    <color name="on_primary_container_dark">#E2CAD8</color>
+    <color name="on_primary_container_dark">#E8EEF5</color>
     <color name="secondary_dark">#4FE3B5</color>
     <color name="on_secondary_dark">#0E1F2F</color>
     <color name="secondary_container_dark">#27425D</color>
-    <color name="on_secondary_container_dark">#E2CAD8</color>
+    <color name="on_secondary_container_dark">#E8EEF5</color>
     <color name="background_dark">#0E1F2F</color>
-    <color name="on_background_dark">#E2CAD8</color>
-    <color name="surface_dark">#0E1B48</color>
-    <color name="on_surface_dark">#E2CAD8</color>
-    <color name="on_surface_variant_dark">#C18DB4</color>
-    <color name="outline_dark">#27425D</color>
+    <color name="on_background_dark">#E8EEF5</color>
+    <color name="surface_dark">#172B40</color>
+    <color name="on_surface_dark">#E8EEF5</color>
+    <color name="on_surface_variant_dark">#A9BCCF</color>
+    <color name="outline_dark">#5C7896</color>
     <color name="outline_variant_dark">#27425D</color>
     <color name="error_dark">#F2A7A0</color>
     <color name="success_dark">#6FD3A0</color>

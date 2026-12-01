@@ -29,7 +29,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -121,8 +123,13 @@ fun LoginView(
         Spacer(Modifier.height(8.dp))
 
         OutlinedTextField(
-            value = formattedPhoneNumber,
-            onValueChange = { typedPhone -> viewModel.phoneNumber = typedPhone },
+            // TextFieldValue con el cursor siempre al final: así los espacios del formato
+            // ("310 123 4567") no hacen que el cursor se devuelva al escribir
+            value = TextFieldValue(
+                text = formattedPhoneNumber,
+                selection = TextRange(formattedPhoneNumber.length)
+            ),
+            onValueChange = { typed -> viewModel.phoneNumber = typed.text },
             prefix = { Text(text = stringResource(id = R.string.auth_phone_prefix)) },
             placeholder = { Text(text = stringResource(id = R.string.auth_phone_placeholder)) },
             isError = hasPhoneError,
@@ -219,7 +226,7 @@ fun LoginView(
                 containerColor = MaterialTheme.colorScheme.secondary,
                 contentColor = MaterialTheme.colorScheme.onSecondary,
                 disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                disabledContentColor = MaterialTheme.colorScheme.outline
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
             ),
             modifier = Modifier
                 .fillMaxWidth()

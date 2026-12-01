@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -31,7 +30,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -41,8 +39,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -69,35 +65,11 @@ fun HistoryView(
         topBar = {
             TopAppBar(
                 title = {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "Movimientos",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(Color.White)
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                        ) {
-                            Text(
-                                text = "Noviembre 2026",
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Icon(
-                                imageVector = Icons.Default.ArrowDropDown,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
+                    Text(
+                        text = "Movimientos",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             )
         },
@@ -119,7 +91,7 @@ fun HistoryView(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Filtros (Chips: Todos, Enviados, Recibidos, Pagos)
+            // Filtros (Chips: Todos, Enviados, Recibidos)
             FilterChipsRow(
                 selectedFilter = uiState.selectedFilter,
                 onFilterSelected = { viewModel.onFilterSelected(it) }
@@ -138,7 +110,7 @@ fun HistoryView(
                     Text(
                         text = "No hay movimientos para este filtro",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
@@ -166,7 +138,7 @@ private fun SummaryCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -175,7 +147,7 @@ private fun SummaryCard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
-                    Text(text = "Gastaste", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                    Text(text = "Gastaste", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = totalSpent.toCOP(),
                         style = MaterialTheme.typography.titleLarge,
@@ -183,46 +155,16 @@ private fun SummaryCard(
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(text = "Recibiste", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                    Text(text = "Recibiste", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         text = totalReceived.toCOP(),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1E7A4F)
+                        color = MiBankTheme.extraColors.success
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Indicadores de categorías del mockup
-            CategoryBarItem(label = "Envíos", amount = "$ 45.000", progress = 0.6f)
-            CategoryBarItem(label = "Pagos QR", amount = "$ 18.300", progress = 0.3f)
-            CategoryBarItem(label = "Recargas", amount = "$ 10.000", progress = 0.15f)
         }
-    }
-}
-
-@Composable
-private fun CategoryBarItem(label: String, amount: String, progress: Float) {
-    Column(modifier = Modifier.padding(vertical = 4.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(text = label, style = MaterialTheme.typography.bodySmall, color = Color.DarkGray)
-            Text(text = amount, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
-        }
-        Spacer(modifier = Modifier.height(2.dp))
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .clip(RoundedCornerShape(3.dp)),
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = Color(0xFFEEEBFB)
-        )
     }
 }
 
@@ -234,8 +176,7 @@ private fun FilterChipsRow(
     val filters = listOf(
         TxFilter.ALL to "Todos",
         TxFilter.SENT to "Enviados",
-        TxFilter.RECEIVED to "Recibidos",
-        TxFilter.PAYMENT to "Pagos"
+        TxFilter.RECEIVED to "Recibidos"
     )
 
     LazyRow(
@@ -250,7 +191,7 @@ private fun FilterChipsRow(
                 shape = RoundedCornerShape(20.dp),
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = Color.White
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary
                 )
             )
         }
@@ -263,15 +204,15 @@ private fun TransactionItemRow(
     onClick: () -> Unit
 ) {
     val isReceived = transaction.type == TxType.RECEIVED
-    val iconBgColor = if (isReceived) Color(0xFFE8F5E9) else Color(0xFFEEEBFB)
-    val iconTintColor = if (isReceived) Color(0xFF1E7A4F) else MaterialTheme.colorScheme.primary
+    val iconBgColor = if (isReceived) MiBankTheme.extraColors.successContainer else MaterialTheme.colorScheme.primaryContainer
+    val iconTintColor = if (isReceived) MiBankTheme.extraColors.success else MaterialTheme.colorScheme.primary
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Row(
             modifier = Modifier
@@ -311,7 +252,7 @@ private fun TransactionItemRow(
                 Text(
                     text = "${if (isReceived) "Recibido" else "Enviado"} · ${formatDate(transaction.dateMillis)}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color.Gray
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
@@ -320,7 +261,7 @@ private fun TransactionItemRow(
                 text = "${if (isReceived) "+ " else "- "}${transaction.amount.toCOP()}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = if (isReceived) Color(0xFF1E7A4F) else Color.Black
+                color = if (isReceived) MiBankTheme.extraColors.success else MaterialTheme.colorScheme.onSurface
             )
         }
     }
