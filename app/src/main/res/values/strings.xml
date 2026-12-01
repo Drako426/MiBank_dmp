@@ -58,6 +58,7 @@
     <string name="transfer_frequent_contacts">Contactos frecuentes</string>
     <string name="transfer_phone_label">Número de teléfono</string>
     <string name="transfer_amount_label">Valor a enviar (COP)</string>
+    <string name="transfer_amount_preview">Vas a enviar %1$s</string>
     <string name="transfer_note_label">Mensaje (opcional)</string>
     <string name="transfer_continue">Continuar</string>
 

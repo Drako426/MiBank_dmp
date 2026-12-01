@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mibank.R
-import com.example.mibank.core.util.ThousandsSeparatorVisualTransformation
+import com.example.mibank.core.util.toCOP
 import com.example.mibank.ui.theme.MiBankTheme
 
 @Composable
@@ -132,9 +132,19 @@ fun TransferView(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            visualTransformation = ThousandsSeparatorVisualTransformation(),
             singleLine = true
         )
+
+        // Debajo del campo se muestra el monto con puntos para que el usuario lo confirme
+        val amountValue = uiState.amount.toLongOrNull()
+        if (amountValue != null && amountValue > 0) {
+            Text(
+                text = stringResource(R.string.transfer_amount_preview, amountValue.toCOP()),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 4.dp, top = 4.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
